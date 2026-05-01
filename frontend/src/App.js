@@ -27,6 +27,7 @@ import Payments from './screens/passenger/Payments';
 import AddCard from './screens/passenger/AddCard';
 import Settings from './screens/passenger/Settings';
 import SupportChat from './screens/passenger/SupportChat';
+import RideChat from './screens/passenger/RideChat';
 
 // Driver screens
 import DriverSplash from './screens/driver/DriverSplash';
@@ -88,6 +89,7 @@ const AnimatedRoutes = () => {
         <Route path="/p/payments/add" element={<PageWrapper><AddCard /></PageWrapper>} />
         <Route path="/p/settings" element={<PageWrapper><Settings /></PageWrapper>} />
         <Route path="/p/support" element={<PageWrapper><SupportChat /></PageWrapper>} />
+        <Route path="/p/chat" element={<PageWrapper><RideChat /></PageWrapper>} />
 
         {/* Driver */}
         <Route path="/d" element={<PageWrapper><DriverSplash /></PageWrapper>} />
@@ -98,6 +100,7 @@ const AnimatedRoutes = () => {
         <Route path="/d/request" element={<PageWrapper><NewRideRequest /></PageWrapper>} />
         <Route path="/d/pickup" element={<PageWrapper><DriverToPickup /></PageWrapper>} />
         <Route path="/d/revenues" element={<PageWrapper><DriverRevenues /></PageWrapper>} />
+        <Route path="/d/chat" element={<PageWrapper><RideChat /></PageWrapper>} />
 
         {/* Admin */}
         <Route path="/admin" element={<AdminDashboard />} />

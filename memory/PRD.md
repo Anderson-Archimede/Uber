@@ -18,7 +18,7 @@
 - Internaute (Sophie, 32 ans) · Passager (Alex, 28 ans) · Chauffeur (Marc, 45 ans) · Admin (Catherine, 38 ans)
 - Chaque persona : contexte, objectifs, pain points, écrans DRAVO
 
-### ✅ III — Besoins fonctionnels (8/8 implémentés)
+### ✅ III — Besoins fonctionnels (10/10 implémentés)
 1. Identification (phone 20 pays / email / Gmail OAuth + OTP)
 2. Validation chauffeurs (5 docs + approve/reject + détail modal)
 3. Géolocalisation temps réel (Leaflet + simulation + live map admin)
@@ -29,6 +29,7 @@
 8. Sécurité (chiffrement AES-256 + SOS + MFA + logs)
 9. **Gestion utilisateurs** (suspendre/réactiver, profil, historique, stats, export CSV) — Itération 5
 10. **Gestion courses + annulation manuelle SAV** (motif obligatoire, remboursement partiel/total, push 2 parties, audit log) — Itération 5
+11. **Annulation course chauffeur** (4 motifs Uber-style + sécurité, pénalités progressives 5 niveaux, double-clic confirmation) — Itération 6
 
 ### ✅ IV — Besoins non fonctionnels
 - **Performance** : latence < 200ms P95, 50k req/s, matching < 8s, offline, économiseur d'énergie

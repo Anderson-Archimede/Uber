@@ -84,9 +84,9 @@ export default function RideInProgress() {
           </div>
 
           <div className="grid grid-cols-3 gap-2">
-            <Action testid="call-driver" icon={Phone} label={t('contact_driver')} />
-            <Action testid="msg-driver" icon={MessageSquare} label={t('message_driver')} />
-            <Action testid="share-trip" icon={Share2} label={t('share_trip')} />
+            <Action testid="call-driver" icon={Phone} label={t('contact_driver')} onClick={() => {}} />
+            <Action testid="msg-driver" icon={MessageSquare} label={t('message_driver')} onClick={() => navigate('/p/chat')} />
+            <Action testid="share-trip" icon={Share2} label={t('share_trip')} onClick={() => {}} />
           </div>
 
           <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-primary/10 text-primary text-xs font-semibold">
@@ -102,8 +102,8 @@ export default function RideInProgress() {
   );
 }
 
-const Action = ({ testid, icon: Icon, label }) => (
-  <button data-testid={testid} className="flex flex-col items-center gap-1.5 py-3 rounded-2xl bg-muted active:scale-95 transition">
+const Action = ({ testid, icon: Icon, label, onClick }) => (
+  <button data-testid={testid} onClick={onClick} className="flex flex-col items-center gap-1.5 py-3 rounded-2xl bg-muted active:scale-95 transition">
     <Icon className="w-5 h-5 text-foreground" />
     <span className="text-[11px] font-semibold">{label}</span>
   </button>
