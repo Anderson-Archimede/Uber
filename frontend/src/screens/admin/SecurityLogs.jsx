@@ -19,6 +19,10 @@ export default function SecurityLogs() {
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
 
+  const criticalCount = securityEvents.filter(e => e.severity === 'critical').length;
+  const warningCount = securityEvents.filter(e => e.severity === 'warning').length;
+  const mfaRate = Math.round(securityEvents.filter(e => e.mfa).length / securityEvents.length * 1000) / 10;
+
   const filtered = securityEvents.filter(e => {
     if (filter !== 'all' && e.severity !== filter) return false;
     if (search && !`${e.type} ${e.actor} ${e.ip} ${e.details}`.toLowerCase().includes(search.toLowerCase())) return false;
@@ -28,9 +32,9 @@ export default function SecurityLogs() {
   return (
     <AdminLayout title="Logs de sécurité">
       <div className="grid grid-cols-4 gap-3 mb-6">
-        <Stat icon={AlertTriangle} v="3" l="Critical (24h)" color="destructive" />
-        <Stat icon={Lock} v="12" l="Login failed" color="secondary" />
-        <Stat icon={Shield} v="98.2%" l="MFA actif" color="primary" />
+        <Stat icon={AlertTriangle} v={criticalCount} l="Critical (24h)" color="destructive" />
+        <Stat icon={Lock} v={warningCount} l="Warnings" color="secondary" />
+        <Stat icon={Shield} v={`${mfaRate}%`} l="MFA actif" color="primary" />
         <Stat icon={Globe} v="847" l="IPs uniques" color="muted" />
       </div>
 
