@@ -1,8 +1,26 @@
 # DRAVO — Product Requirements Document
 
-**Version**: 1.4 · Prototype présentation client
+**Version**: 1.5 · Prototype présentation client
 **Date présentation**: 16 janvier 2026
 **URL**: https://dravo-proto.preview.emergentagent.com
+
+---
+
+## Changelog v1.5 (Itération 6 — Système de chat intégré)
+- ✅ **Chat Client ↔ Chauffeur** (`/p/chat` & `/d/chat`)
+  - Composant unique `RideChat.jsx` détectant le rôle via l'URL
+  - 6 réponses rapides côté passager · 6 côté chauffeur
+  - Partage de position (mock GPS), envoi photo (image stock), accusés de réception (✓✓)
+  - Réponse simulée auto ~1.6s · indicateur de saisie (typing)
+  - Bandeau chiffrement E2E + auto-suppression 24h
+  - Toggle son ON/OFF (Web Audio API) — bips outgoing/incoming
+- ✅ **Chat SAV multi-niveaux** (`/p/support` & `/admin/tickets`)
+  - **L1 IA** : 9 patterns FAQ avec mot-clés (remboursement, paiement, chauffeur, annulation, objet perdu, sécurité, OTP…) + 5 sujets-raccourcis
+  - **L2 Humain SAV** : Sophie · escalade manuelle ou automatique
+  - **L3 Admin Superviseur** : Marc-André · auto-escalade sur incidents sécurité
+  - Stepper visuel L1→L2→L3 avec ring sur niveau actif
+  - Côté Admin : KPI par niveau, file priorité (critique en haut + bordure rouge), filtres niveau, take-over, escalation, résolution, bulles couleur par rôle (vert/bleu/rouge)
+  - Notifications sonores : nouveau ticket urgent · escalade · message reçu/envoyé
 
 ---
 
@@ -30,6 +48,8 @@
 9. **Gestion utilisateurs** (suspendre/réactiver, profil, historique, stats, export CSV) — Itération 5
 10. **Gestion courses + annulation manuelle SAV** (motif obligatoire, remboursement partiel/total, push 2 parties, audit log) — Itération 5
 11. **Annulation course chauffeur** (4 motifs Uber-style + sécurité, pénalités progressives 5 niveaux, double-clic confirmation) — Itération 6
+12. **Chat Client↔Chauffeur intégré** (`/p/chat`, `/d/chat`) — Itération 6
+13. **Support multi-niveaux L1 IA → L2 Humain → L3 Admin** avec escalade manuelle & auto + sons — Itération 6
 
 ### ✅ IV — Besoins non fonctionnels
 - **Performance** : latence < 200ms P95, 50k req/s, matching < 8s, offline, économiseur d'énergie
