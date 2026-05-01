@@ -61,9 +61,18 @@ DRAVO est une application de mobilité urbaine canadienne (Uber/Lyft-class) dest
 - 🖥️ Admin desktop responsive (1440+)
 - 🗺️ Vraie carte Leaflet + OSM tiles (filtre dark mode appliqué)
 - ✋ Bottom sheet draggable (3 variants: collapsed/half/expanded)
+- 📄 **Téléchargement PDF du reçu** (jsPDF) avec entête vert DRAVO, taxes TPS+TVQ, mention PIPEDA/Loi 25
 
 ## 5. Documents techniques
-- `/app/DRAVO_TECH_DOCS.md` — Architecture client/serveur (Mermaid diagrams), 6 algorithmes en pseudo-code (matching, fare, fraud, géofencing aéroport, SOS, background check)
+- `/app/DRAVO_TECH_DOCS.md` — **8 sections** :
+  - Page 00 — Design System (couleurs, typo, composants, motion)
+  - Page 01 — Passenger Flow (23 écrans + diagramme)
+  - Page 02 — Driver Flow (8 écrans + diagramme)
+  - Page 03 — Admin Console (3 écrans)
+  - **Page 04 — Conformité** : PIPEDA, Loi 25 (QC), MTQ/CTQ, PCI-DSS niveau 1, politique de rétention détaillée, GDPR/CCPA/AODA/Bill C-27
+  - Page 05 — Architecture & Diagrammes (client/serveur ASCII + 5 séquences Mermaid)
+  - Page 06 — **4 Algorithmes principaux** : Driver Matching, ETA Calculation, Payment Processing, Audit Logging (avec hash-chain) + 3 algos complémentaires (Fraud Check, Géofencing YUL, SOS)
+  - Page 07 — Variables & Interactions (state, événements, auto-tests)
 
 ## 6. Tests
 - ✅ Testing agent: 100% success rate (28+ écrans)

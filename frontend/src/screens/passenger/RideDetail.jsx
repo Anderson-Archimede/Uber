@@ -2,12 +2,80 @@ import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { ChevronLeft, Download, FileText, MapPin, Star } from 'lucide-react';
+import { jsPDF } from 'jspdf';
 
 export default function RideDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { rideHistory } = useApp();
+  const { rideHistory, user } = useApp();
   const ride = rideHistory.find(r => r.id === id) || rideHistory[0];
+
+  const downloadPDF = () => {
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const total = ride.price + 2;
+
+    // Header
+    doc.setFillColor(16, 185, 129);
+    doc.rect(0, 0, 210, 30, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(24);
+    doc.setFont('helvetica', 'bold');
+    doc.text('DRAVO', 20, 18);
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Reçu officiel · DRAVO Mobility Inc.', 20, 24);
+
+    // Ride info
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(11);
+    doc.text(`Reçu n°: ${ride.id}`, 20, 45);
+    doc.text(`Date: ${ride.date}`, 20, 52);
+    doc.text(`Passager: ${user.firstName || 'Alex'} ${user.lastName || 'Lavoie'}`, 20, 59);
+    doc.text(`Chauffeur: ${ride.driver}`, 20, 66);
+
+    // Trip
+    doc.setFontSize(13);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Trajet', 20, 80);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(11);
+    doc.text(`Départ: ${ride.from}`, 20, 88);
+    doc.text(`Arrivée: ${ride.to}`, 20, 95);
+    doc.text(`Catégorie: ${ride.vehicle}`, 20, 102);
+    doc.text(`Distance: 11.4 km · Durée: 28 min`, 20, 109);
+
+    // Pricing
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13);
+    doc.text('Détails du paiement', 20, 125);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(11);
+    doc.text(`Sous-total:`, 20, 134);
+    doc.text(`$${(ride.price - 1.5).toFixed(2)} CAD`, 170, 134, { align: 'right' });
+    doc.text(`Taxes (TPS+TVQ):`, 20, 141);
+    doc.text(`$1.50 CAD`, 170, 141, { align: 'right' });
+    doc.text(`Pourboire:`, 20, 148);
+    doc.text(`$2.00 CAD`, 170, 148, { align: 'right' });
+
+    doc.setLineWidth(0.3);
+    doc.line(20, 154, 190, 154);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(14);
+    doc.text(`Total payé:`, 20, 163);
+    doc.text(`$${total.toFixed(2)} CAD`, 170, 163, { align: 'right' });
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(100);
+    doc.text('Carte Visa ···· 4242', 20, 172);
+
+    // Footer
+    doc.setFontSize(8);
+    doc.text('DRAVO Mobility Inc. · 1234 Rue Saint-Denis, Montréal, QC H2J 2K9', 20, 280);
+    doc.text('TVQ: 1234567890 · TPS: 9876543210 · Conforme PIPEDA / Loi 25', 20, 285);
+
+    doc.save(`DRAVO-Recu-${ride.id}.pdf`);
+  };
 
   return (
     <div className="w-full h-full bg-background flex flex-col" data-testid="ride-detail-screen">
@@ -61,7 +129,7 @@ export default function RideDetail() {
           <div className="text-xs text-muted-foreground">Carte Visa ···· 4242</div>
         </div>
 
-        <button data-testid="download-receipt-btn" className="w-full mt-4 flex items-center justify-center gap-2 py-3.5 rounded-full bg-secondary text-secondary-foreground font-semibold active:scale-95 transition">
+        <button data-testid="download-receipt-btn" onClick={downloadPDF} className="w-full mt-4 flex items-center justify-center gap-2 py-3.5 rounded-full bg-secondary text-secondary-foreground font-semibold active:scale-95 transition">
           <Download className="w-4 h-4" /> Télécharger le reçu PDF
         </button>
 
