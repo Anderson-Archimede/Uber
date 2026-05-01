@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { LayoutDashboard, UserCheck, FileText, LogOut, Search } from 'lucide-react';
+import { LayoutDashboard, UserCheck, FileText, LogOut, Search, Map, Shield, CreditCard, MessageSquare } from 'lucide-react';
 
 export const AdminLayout = ({ children, title, action }) => {
   const navigate = useNavigate();
@@ -8,7 +8,11 @@ export const AdminLayout = ({ children, title, action }) => {
 
   const items = [
     { icon: LayoutDashboard, label: 'Tableau de bord', path: '/admin', testid: 'admin-nav-dashboard' },
+    { icon: Map, label: 'Carte temps réel', path: '/admin/map', testid: 'admin-nav-map' },
     { icon: UserCheck, label: 'Validation chauffeurs', path: '/admin/drivers', testid: 'admin-nav-drivers' },
+    { icon: MessageSquare, label: 'Tickets support', path: '/admin/tickets', testid: 'admin-nav-tickets' },
+    { icon: CreditCard, label: 'Audit paiements', path: '/admin/payments', testid: 'admin-nav-payments' },
+    { icon: Shield, label: 'Logs sécurité', path: '/admin/security', testid: 'admin-nav-security' },
     { icon: FileText, label: 'Audit logs', path: '/admin/audit', testid: 'admin-nav-audit' },
   ];
 

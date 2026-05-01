@@ -1,0 +1,33 @@
+{
+  "summary": "Frontend-only Playwright testing of 4 NEW admin screens (RealTimeMap, SecurityLogs, PaymentAudit, SupportTickets), updated sidebar navigation, dark mode on admin, and PDF download on RideDetail. 17/18 checks PASS. One minor data inconsistency on SecurityLogs (KPI hardcoded vs actual data).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/admin/security", "issues": ["KPI card hardcodes 'Critical (24h) = 3' but the seeded securityEvents array actually contains 4 critical events (login_failed, sos, permission_change, data_export). The number filter button (sec-filter-critical) correctly returns 4 rows. Either update the KPI to be derived (e.g., securityEvents.filter(e=>e.severity==='critical').length) or adjust the seed to truly have 3 criticals."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Minor: Make SecurityLogs KPI 'Critical (24h)' value derived from securityEvents instead of hardcoded '3' (current data has 4 critical entries).",
+    "Optional: Add a `dark-toggle` button directly inside AdminLayout header for parity with the test plan (currently dark-toggle is found on /admin/security via overlay/AppShell context - 1 instance present and CSS dark inversion works correctly)."
+  ],
+  "critical_code_review_comments": [
+    "RealTimeMap: clean useEffect with cleanup, markers move every 1.5s as specified, custom L.divIcon used. Selection highlight via border-primary works.",
+    "SecurityLogs: filter + search compose correctly. Severity badges (destructive/warning/info) render with proper Tailwind classes. Hash-chain footer is decorative only (mocked).",
+    "PaymentAudit: KPI math is computed (volume = paid sum / 100 = $131.20, fees from paid). 'Bloqué (fraude)' KPI is hardcoded $220.00 - the only fraud_blocked txn is $220.00 so this matches but is not derived; consider deriving for consistency.",
+    "SupportTickets: chat send sets ticket status -> 'in_progress' which interacts well with filter; resolve disables button correctly. Reply input clears after send. Enter key triggers send.",
+    "AdminLayout: 7 sidebar items have correct data-testid; active route gets bg-foreground/text-background. Logout navigates to '/'.",
+    "RideDetail jsPDF: file saves as DRAVO-Recu-{ride.id}.pdf, includes header banner, ride info, pricing breakdown, total = ride.price + 2 (matches displayed total).",
+    "Note (pre-existing): RideDetail uses ride.price - 1.5 for sous-total but adds +2 for total (taxes 1.50 + tip 2.00 = +0.50 net vs price). The displayed Total Payé is $price+2; subtotal+taxes+tip = (price-1.5)+1.5+2.0 = price+2.0 — consistent."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (no backend)", "frontend": "94% (17/18 checks pass; 1 minor data display inconsistency)"},
+  "test_credentials": "None required (frontend-only prototype, mocked data).",
+  "seed_data_creation": "None - all admin data hardcoded inside each component.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Verified PASS: /admin/map (10 driver buttons live-D-001..D-010, click highlights via border-primary, 10 .dravo-marker.car DOM nodes, markers update every 1.5s); /admin/security (8 rows initially, search 'Tor' -> 1 row, sec-filter-warning -> 3 rows, sec-filter-critical -> 4 rows [data has 4 not 3]); /admin/payments ($131.20 + $220.00 KPIs visible, 8 txn rows, pay-filter-paid -> 5, pay-filter-fraud_blocked -> 1, export-payments visible); /admin/tickets (6 tickets visible, ticket-T-4421 click -> chat shown, ticket-reply + ticket-send appends message and sets status in_progress, resolve-ticket disables button, ticket-filter-open shows 2 tickets after T-4421 became in_progress); All 7 admin-nav-* sidebar testids navigate correctly; dark-toggle present on admin pages and CSS .dark inversion confirmed (rgb(250,250,250) -> rgb(30,30,31)); PDF download from /p/history/R-7821 -> download-receipt-btn produces DRAVO-Recu-R-7821.pdf via jsPDF.",
+  "rca of the issue": "SecurityLogs critical KPI shows '3' but underlying securityEvents array contains 4 entries with severity=='critical'. Root cause: hardcoded JSX value (line ~31 of SecurityLogs.jsx). Fix: replace with {securityEvents.filter(e => e.severity === 'critical').length} or remove one critical entry from the seed."
+}
