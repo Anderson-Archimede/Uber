@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { LayoutDashboard, UserCheck, FileText, LogOut, Search, Map, Shield, CreditCard, MessageSquare, Bell, Zap, ChevronDown, Command } from 'lucide-react';
+import { LayoutDashboard, UserCheck, FileText, LogOut, Search, Map, Shield, CreditCard, MessageSquare, Bell, Zap, ChevronDown, Command, Moon, Sun, Languages } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export const AdminLayout = ({ children, title, subtitle, action }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { darkMode } = useApp();
+  const { darkMode, toggleDark, language, toggleLanguage } = useApp();
   const [profileOpen, setProfileOpen] = useState(false);
 
   const navSections = [
@@ -119,6 +119,14 @@ export const AdminLayout = ({ children, title, subtitle, action }) => {
             </div>
 
             {action}
+
+            <button onClick={toggleLanguage} data-testid="admin-lang-toggle" className="hidden md:flex items-center gap-1 px-3 py-2 rounded-full border border-border hover:border-primary transition text-xs font-semibold uppercase tracking-wider">
+              <Languages className="w-3 h-3" /> {language.toUpperCase()}
+            </button>
+
+            <button onClick={toggleDark} data-testid="admin-dark-toggle" className="w-9 h-9 rounded-full border border-border hover:border-primary transition flex items-center justify-center">
+              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
 
             <button data-testid="notif-bell" className="relative w-9 h-9 rounded-full border border-border hover:border-primary transition flex items-center justify-center">
               <Bell className="w-4 h-4" />
