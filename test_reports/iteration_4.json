@@ -1,0 +1,30 @@
+{
+  "summary": "FINAL REGRESSION before client demo. End-to-end testing of all 33 screens + complete passenger/driver/admin flows + dark mode + intl phone + email auth + PDF download + home buttons. ~46/48 unique checks PASS. Iter-3 admin-profile-btn overlay issue is FIXED (button now clickable WITHOUT force). No blockers. Ready for demo.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/admin/*", "issues": ["No dedicated dark-toggle inside AdminLayout header (AppShell global toggle is correctly hidden on /admin to fix iter-3 overlay). Dark mode still works via inherited context from /p/settings or /. Optional: add a small dark-toggle to AdminLayout for parity (was already noted as optional in iter 2)."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "AppShell.jsx (line 13): hideGlobalToggles correctly excludes / and /admin/* — fix from iter 3 verified working. admin-profile-btn now receives real clicks without force=True.",
+    "Onboarding.jsx data-testid='onboard-next-btn' is correct; previous test report referenced a non-existent 'onboard-next' selector. No code change needed.",
+    "Pre-existing (non-blocker) from iter 3: Calgary card image URL in Landing.jsx line 12 (truncated Unsplash id 'photo-1504251591a?w=600') falls back via onError; replace with a valid Unsplash photo id for production.",
+    "Pre-existing (non-blocker) from iter 2: SecurityLogs hardcoded 'Critical (24h) = 3' KPI — actual data has 4 critical events; consider deriving from securityEvents array.",
+    "Pre-existing (non-blocker) from iter 3: AuthOTP auto-navigates when boxes are non-empty regardless of digit match with demoCode — acceptable for demo.",
+    "Pre-existing (non-blocker) from iter 3: AdminLayout search has no Cmd+K keydown handler — kbd hint is visual only.",
+    "Pre-existing (non-blocker) from iter 3: city slug derivation strips diacritics+hyphens producing 'troisrivires'/'qubec'/'montral' testids; works but non-obvious."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend-only prototype)", "frontend": "~96% (46/48 unique checks pass; 2 transient test-timing failures re-passed on retest)"},
+  "test_credentials": "None required (frontend-only mocked prototype, OTP generated client-side and shown in demo-otp-banner).",
+  "seed_data_creation": "None.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "VERIFIED PASS: (1) Landing - nav-download-btn, nav-cities anchor, 12 city cards (city-montral..city-troisrivires), city-waitlist-btn, nav-lang FR↔EN visible toggle, nav-dark adds .dark class. (2) Splash auto-advances to /onboarding (~2s). (3) Onboarding 3× onboard-next-btn → /auth/phone. (4) AuthPhone - phone-input fills 5145551234, phone-continue-btn enables/navigates to /auth/otp; country-selector → country-search 'fra' → country-FR click → +33 dial change; phone-input accepts 9 digits and continue enables. (5) tab-email shows email-input-auth, valid email enables continue → /auth/otp. (6) AuthOTP - otp-autofill clicks fill all 6 boxes and auto-navigates to /auth/profile (~500ms). (7) ProfileCreation - firstname/lastname/email inputs + profile-continue-btn → /p/home. (8) Passenger ride: where-to-btn → /p/search → suggestion-0 → /p/vehicle → vehicle-confirm-btn → /p/confirm → request-ride-btn → /p/searching → auto /p/driver-found → auto /p/ride. (9) sos-btn opens sos-modal containing sos-cancel + sos-call; cancel closes modal. (10) Auto /p/complete → star-5 + tip-2 + rating-submit-btn → /p/home. (11) /p/history shows 4 ride-R-* cards; ride-R-7821 click → /p/history/R-7821 → download-receipt-btn triggers DRAVO-Recu-R-7821.pdf via jsPDF (no console errors). (12) detail-home present and routes to /p/home. (13) Admin: all 6 admin-nav-* sidebar links navigate; admin-map renders moving .dravo-marker driver markers; approve-D-8821 changes status; ticket-T-4421 click opens chat, ticket-reply + ticket-send append message; pay-filter-paid + sec-filter-critical filters present and functional; admin-profile-btn IS NOW CLICKABLE WITHOUT force=True (iter-3 overlay fix verified); admin-logout → /. (14) Driver: /d/auth → driver-auth-continue → /d/docs → 5 upload-{license,insurance,registration,background,photo} buttons present and clickable → docs-submit-btn → /d/pending → pending-continue-btn → /d/home → online-toggle ON → auto /d/request → accept-ride-btn → /d/pickup → phase-cta-btn cycles phases ending at /d/revenues. (15) Dark mode html.dark toggle works on /, /p/home, /auth/phone, /auth/otp, /p/settings (no toggle on /admin by design). (16) Home buttons present on all deep screens: settings-home, payments-home, support-home, detail-home, addcard-home. (17) Zero console errors throughout entire end-to-end flow.",
+  "rca of the issue": "No critical issues found. The previously-reported iter-3 overlay bug (AppShell fixed top-right toggles intercepting admin-profile-btn) has been resolved by AppShell.jsx hideGlobalToggles flag (returns null when location.pathname === '/' or starts with '/admin'). Verified by clicking admin-profile-btn WITHOUT force=True — succeeded in 3000ms. Two transient test failures (sos-modal close timing due to AnimatePresence exit animation, and an incorrect history selector 'history-ride-' vs actual 'ride-R-') re-passed on retest with correct selectors and longer waits — both were test-script issues, NOT app bugs."
+}
