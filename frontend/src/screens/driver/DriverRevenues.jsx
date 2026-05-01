@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { DriverTabBar } from '../../components/DriverTabBar';
 import { ChevronLeft, TrendingUp, DollarSign, Clock } from 'lucide-react';
 
 const days = [
@@ -11,7 +12,7 @@ export default function DriverRevenues() {
   const max = Math.max(...days.map(d => d.v));
 
   return (
-    <div className="w-full h-full bg-background flex flex-col" data-testid="driver-revenues-screen">
+    <div className="w-full h-full bg-background flex flex-col relative" data-testid="driver-revenues-screen">
       <div className="px-5 pt-3 pb-2 flex items-center gap-3">
         <button data-testid="revenues-back" onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
           <ChevronLeft className="w-5 h-5" />
@@ -63,11 +64,13 @@ export default function DriverRevenues() {
         </div>
       </div>
 
-      <div className="px-5 py-3 border-t border-border bg-background">
+      <div className="px-5 py-3 border-t border-border bg-background mb-[72px]">
         <button data-testid="cashout-btn" className="w-full py-4 rounded-full bg-primary text-primary-foreground font-semibold active:scale-95">
           Retirer $720.40 vers ma banque
         </button>
       </div>
+
+      <DriverTabBar />
     </div>
   );
 }

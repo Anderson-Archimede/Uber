@@ -38,6 +38,8 @@ import DriverHome from './screens/driver/DriverHome';
 import NewRideRequest from './screens/driver/NewRideRequest';
 import DriverToPickup from './screens/driver/DriverToPickup';
 import DriverRevenues from './screens/driver/DriverRevenues';
+import DriverDrawer from './screens/driver/DriverDrawer';
+import DriverProfile from './screens/driver/DriverProfile';
 
 // Admin screens
 import AdminDashboard from './screens/admin/AdminDashboard';
@@ -100,6 +102,8 @@ const AnimatedRoutes = () => {
         <Route path="/d/request" element={<PageWrapper><NewRideRequest /></PageWrapper>} />
         <Route path="/d/pickup" element={<PageWrapper><DriverToPickup /></PageWrapper>} />
         <Route path="/d/revenues" element={<PageWrapper><DriverRevenues /></PageWrapper>} />
+        <Route path="/d/profile" element={<PageWrapper><DriverProfile /></PageWrapper>} />
+        <Route path="/d/drawer" element={<PageWrapper><DriverDrawer /></PageWrapper>} />
         <Route path="/d/chat" element={<PageWrapper><RideChat /></PageWrapper>} />
 
         {/* Admin */}

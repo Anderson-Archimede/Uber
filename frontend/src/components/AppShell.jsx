@@ -1,11 +1,12 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { PhoneFrame } from './PhoneFrame';
 import { useApp } from '../context/AppContext';
 import { Moon, Sun, Languages } from 'lucide-react';
 
 export const AppShell = ({ children }) => {
   const location = useLocation();
+  const navigate = useNavigate();
   const { darkMode, toggleDark, language, toggleLanguage } = useApp();
   const isDesktop = location.pathname === '/' || location.pathname.startsWith('/admin');
   const isLanding = location.pathname === '/';
@@ -29,11 +30,16 @@ export const AppShell = ({ children }) => {
       }} />
       <div className="dark:hidden absolute inset-0 pointer-events-none" />
 
-      {/* Brand corner */}
-      <div className="hidden md:flex absolute top-8 left-8 flex-col gap-1 z-10">
-        <div className="text-3xl font-display font-bold tracking-tight text-primary">DRAVO</div>
-        <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Mobility · Canada</div>
-      </div>
+      {/* Brand corner — clickable, returns to landing */}
+      <button
+        data-testid="brand-home-link"
+        onClick={() => navigate('/')}
+        className="hidden md:flex absolute top-8 left-8 flex-col gap-1 z-10 text-left group cursor-pointer"
+        title="Retour à l'accueil DRAVO"
+      >
+        <div className="text-3xl font-display font-bold tracking-tight text-primary group-hover:opacity-80 transition">DRAVO</div>
+        <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground group-hover:text-primary transition">Mobility · Canada</div>
+      </button>
 
       {/* Theme + lang controls (hidden on landing+admin since they have their own) */}
       {!hideGlobalToggles && (

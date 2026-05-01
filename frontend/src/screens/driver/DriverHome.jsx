@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { MapView } from '../../components/MapView';
+import { DriverTabBar } from '../../components/DriverTabBar';
 import { Star, DollarSign, Clock, Menu, TrendingUp } from 'lucide-react';
 
 export default function DriverHome() {
@@ -24,7 +25,7 @@ export default function DriverHome() {
       </div>
 
       <div className="absolute top-3 left-3 right-3 flex items-center justify-between" style={{ zIndex: 900 }}>
-        <button data-testid="driver-menu" className="w-11 h-11 rounded-full bg-card border border-border shadow-md flex items-center justify-center">
+        <button data-testid="driver-menu" onClick={() => navigate('/d/drawer')} className="w-11 h-11 rounded-full bg-card border border-border shadow-md flex items-center justify-center active:scale-95 hover:border-primary transition">
           <Menu className="w-5 h-5" />
         </button>
         <div className="px-4 py-2 rounded-full bg-card/95 backdrop-blur border border-border shadow-md flex items-center gap-2">
@@ -51,7 +52,7 @@ export default function DriverHome() {
       </div>
 
       {/* Bottom info */}
-      <div className="mt-auto bg-card rounded-t-3xl border-t border-border p-5 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]" style={{ zIndex: 1000 }}>
+      <div className="mt-auto bg-card rounded-t-3xl border-t border-border p-5 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] mb-[72px]" style={{ zIndex: 1000 }}>
         <div className="grid grid-cols-3 gap-2 mb-3">
           <Stat icon={DollarSign} value="$184" label={t('today_earnings')} />
           <Stat icon={Clock} value="6h 22" label="Connecté" />
@@ -61,6 +62,8 @@ export default function DriverHome() {
           {online ? '🟢 Vous êtes en ligne. Recherche de courses...' : '⚫ Activez le mode en ligne pour recevoir des courses'}
         </div>
       </div>
+
+      <DriverTabBar />
     </div>
   );
 }

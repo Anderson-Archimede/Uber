@@ -6,6 +6,12 @@
 
 ---
 
+## Changelog v1.6 (Itération 7 — Navigation chauffeur + Logo cliquable)
+- ✅ **DriverTabBar** : nouvelle barre de nav bottom (Accueil / Courses / Profil) sur DriverHome, DriverRevenues, DriverProfile
+- ✅ **DriverDrawer** (hamburger ☰) : drawer dédié avec 7 entrées (Mon profil, Revenus, Mes courses, Mes documents, Paramètres, Support, Mode passager) + bouton déconnexion
+- ✅ **DriverProfile** : nouvelle écran — hero gradient + stats jour, vehicle card, contact, badge vérification CTQ/MTQ
+- ✅ **Logo DRAVO cliquable** → retour landing page (testid `brand-home-link`) depuis tous les écrans mobile
+
 ## Changelog v1.5 (Itération 6 — Système de chat intégré)
 - ✅ **Chat Client ↔ Chauffeur** (`/p/chat` & `/d/chat`)
   - Composant unique `RideChat.jsx` détectant le rôle via l'URL
