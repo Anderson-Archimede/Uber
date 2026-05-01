@@ -1,0 +1,108 @@
+{
+  "project_name": "DRAVO",
+  "theme": "LIGHT/DARK",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) infused with premium Canadian utility",
+  "typography": {
+    "headings": {
+      "font_family": "Bricolage Grotesque, sans-serif",
+      "weights": ["600", "700", "800"],
+      "sizes": {
+        "h1": "text-4xl sm:text-5xl tracking-tight leading-none",
+        "h2": "text-2xl sm:text-3xl tracking-tight",
+        "h3": "text-xl sm:text-2xl tracking-tight"
+      }
+    },
+    "body": {
+      "font_family": "Manrope, sans-serif",
+      "weights": ["400", "500", "600"],
+      "sizes": {
+        "base": "text-base leading-relaxed",
+        "sm": "text-sm",
+        "xs": "text-xs tracking-wider uppercase"
+      }
+    }
+  },
+  "colors": {
+    "light": {
+      "background": "#FAFAFA",
+      "foreground": "#0A0A0A",
+      "primary": "#10B981",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#3B82F6",
+      "secondary_foreground": "#FFFFFF",
+      "destructive": "#EF4444",
+      "destructive_foreground": "#FFFFFF",
+      "muted": "#F3F4F6",
+      "muted_foreground": "#6B7280",
+      "border": "#E5E7EB",
+      "card": "#FFFFFF"
+    },
+    "dark": {
+      "background": "#09090B",
+      "foreground": "#FAFAFA",
+      "primary": "#10B981",
+      "primary_foreground": "#000000",
+      "secondary": "#3B82F6",
+      "secondary_foreground": "#FFFFFF",
+      "destructive": "#EF4444",
+      "destructive_foreground": "#FFFFFF",
+      "muted": "#27272A",
+      "muted_foreground": "#A1A1AA",
+      "border": "#27272A",
+      "card": "#18181B"
+    }
+  },
+  "layout_and_spacing": {
+    "mobile_frame": {
+      "width": "390px",
+      "height": "844px",
+      "note": "Include iPhone 14 Pro hardware chrome (notch top, home indicator bottom) visually when viewing on desktop."
+    },
+    "desktop_frame": {
+      "width": "1440px",
+      "height": "1024px",
+      "note": "Admin console uses full width bento-box dense grid."
+    },
+    "spacing_scale": "p-2, p-4, p-6, p-8, p-12 - Generous spacing for mobile breathability, tight for admin density.",
+    "border_radius": "rounded-2xl for primary cards, rounded-full for interactive pill buttons and avatars."
+  },
+  "components": {
+    "buttons": "rounded-full px-6 py-3 font-semibold transition-transform active:scale-95 hover:opacity-90. Primary uses Vert (#10B981).",
+    "bottom_sheet": "Draggable with framer-motion, rounded-t-3xl shadow-[0_-8px_30px_rgba(0,0,0,0.12)] bg-card border-t border-border. States: Collapsed, Half, Expanded.",
+    "inputs": "rounded-xl border border-border bg-background px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none",
+    "otp_input": "6-box layout, gap-2, text-center text-2xl font-bold h-14 w-12 rounded-xl border-border bg-muted focus:ring-2 focus:ring-primary",
+    "vehicle_cards": "border border-border rounded-2xl p-4 flex items-center justify-between hover:border-primary cursor-pointer transition-colors bg-card shadow-sm",
+    "map": "React-Leaflet map with custom dark/light tiles integration. Markers must be custom colored SVGs (green for pickup, blue for destination).",
+    "tab_bar": "Fixed bottom w-full h-20 bg-background/80 backdrop-blur-xl border-t border-border flex justify-around items-center pb-6 pt-2 z-50",
+    "sos_modal": "bg-destructive/10 border border-destructive rounded-3xl p-6 backdrop-blur-md. Button: bg-destructive text-white rounded-full animate-pulse shadow-[0_0_20px_rgba(239,68,68,0.5)]"
+  },
+  "animations": {
+    "transitions": "Smart Animate equivalent: 300ms ease-out for pushes/routes, 400ms ease-in-out for modals/bottom sheets using framer-motion springs.",
+    "micro_interactions": "Tap scaling on buttons (scale: 0.95), smooth fade for theme toggles."
+  },
+  "iconography": {
+    "library": "lucide-react",
+    "style": "stroke-[2px], crisp and minimal."
+  },
+  "media": {
+    "map_placeholder_bg": "https://images.unsplash.com/photo-1774783942660-8b55832392dd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHw0fHx0b3JvbnRvJTIwY2l0eSUyMHNreWxpbmUlMjBkYXdufGVufDB8fHx8MTc3NzYyMDU0MHww&ixlib=rb-4.1.0&q=85",
+    "driver_avatars": [
+      "https://images.pexels.com/photos/16702626/pexels-photo-16702626.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.unsplash.com/photo-1767022705480-1266a3865c03?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBkcml2ZXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3Nzc2MjA1NDB8MA&ixlib=rb-4.1.0&q=85"
+    ],
+    "vehicles": [
+      "https://images.unsplash.com/photo-1775687902926-3244299ee7d4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2ODl8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBjbGVhbiUyMHZlaGljbGUlMjBjYXJ8ZW58MHx8fHwxNzc3NjIwNTQwfDA&ixlib=rb-4.1.0&q=85"
+    ],
+    "onboarding_hero": "https://images.unsplash.com/photo-1774783942639-5bf153b43696?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwzfHx0b3JvbnRvJTIwY2l0eSUyMHNreWxpbmUlMjBkYXdufGVufDB8fHx8MTc3NzYyMDU0MHww&ixlib=rb-4.1.0&q=85"
+  },
+  "instructions_to_main_agent": [
+    "App Architecture: Hybrid fullstack prototype. Use a main wrapper that either shows the full 1440x1024 Admin Console OR the iPhone 14 Pro (390x844) Mobile prototype centered on screen with mock hardware framing (notch, bottom bar).",
+    "Theme: Implement instant light/dark mode swap across all screens using CSS variables or Tailwind's dark strategy.",
+    "Mapping: Integrate real 'leaflet' and 'react-leaflet'. Map must show markers and route polylines.",
+    "Interactivity: Implement the bottom sheet using framer-motion with drag constraints (collapsed, half, expanded).",
+    "Forms: Build the interactive 6-box OTP input.",
+    "Language: Add a global state for FR/EN translation toggle (primary FR).",
+    "Testing: Add 'data-testid' to ALL interactive elements (buttons, inputs, toggles, cards).",
+    "Fonts: Include Bricolage Grotesque (headings) and Manrope (body) via Google Fonts or standard imports."
+  ]
+}
