@@ -1,53 +1,118 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { AppProvider } from './context/AppContext';
+import { AppShell } from './components/AppShell';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Passenger screens
+import Landing from './screens/passenger/Landing';
+import Splash from './screens/passenger/Splash';
+import Onboarding from './screens/passenger/Onboarding';
+import AuthPhone from './screens/passenger/AuthPhone';
+import AuthOTP from './screens/passenger/AuthOTP';
+import ProfileCreation from './screens/passenger/ProfileCreation';
+import Home from './screens/passenger/Home';
+import Drawer from './screens/passenger/Drawer';
+import SearchDestination from './screens/passenger/SearchDestination';
+import SelectVehicle from './screens/passenger/SelectVehicle';
+import ConfirmRide from './screens/passenger/ConfirmRide';
+import SearchingDriver from './screens/passenger/SearchingDriver';
+import DriverFound from './screens/passenger/DriverFound';
+import RideInProgress from './screens/passenger/RideInProgress';
+import RideComplete from './screens/passenger/RideComplete';
+import RideHistory from './screens/passenger/RideHistory';
+import RideDetail from './screens/passenger/RideDetail';
+import Profile from './screens/passenger/Profile';
+import Payments from './screens/passenger/Payments';
+import AddCard from './screens/passenger/AddCard';
+import Settings from './screens/passenger/Settings';
+import SupportChat from './screens/passenger/SupportChat';
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+// Driver screens
+import DriverSplash from './screens/driver/DriverSplash';
+import DriverAuth from './screens/driver/DriverAuth';
+import DriverDocs from './screens/driver/DriverDocs';
+import DriverPending from './screens/driver/DriverPending';
+import DriverHome from './screens/driver/DriverHome';
+import NewRideRequest from './screens/driver/NewRideRequest';
+import DriverToPickup from './screens/driver/DriverToPickup';
+import DriverRevenues from './screens/driver/DriverRevenues';
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+// Admin screens
+import AdminDashboard from './screens/admin/AdminDashboard';
+import DriverValidation from './screens/admin/DriverValidation';
+import AuditLogs from './screens/admin/AuditLogs';
 
+const PageWrapper = ({ children }) => (
+  <motion.div
+    initial={{ opacity: 0, x: 24 }}
+    animate={{ opacity: 1, x: 0 }}
+    exit={{ opacity: 0, x: -16 }}
+    transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+    className="w-full h-full"
+  >
+    {children}
+  </motion.div>
+);
+
+const AnimatedRoutes = () => {
+  const location = useLocation();
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<Landing />} />
+        <Route path="/splash" element={<PageWrapper><Splash /></PageWrapper>} />
+        <Route path="/onboarding" element={<PageWrapper><Onboarding /></PageWrapper>} />
+        <Route path="/auth/phone" element={<PageWrapper><AuthPhone /></PageWrapper>} />
+        <Route path="/auth/otp" element={<PageWrapper><AuthOTP /></PageWrapper>} />
+        <Route path="/auth/profile" element={<PageWrapper><ProfileCreation /></PageWrapper>} />
+        <Route path="/p/home" element={<PageWrapper><Home /></PageWrapper>} />
+        <Route path="/p/drawer" element={<PageWrapper><Drawer /></PageWrapper>} />
+        <Route path="/p/search" element={<PageWrapper><SearchDestination /></PageWrapper>} />
+        <Route path="/p/vehicle" element={<PageWrapper><SelectVehicle /></PageWrapper>} />
+        <Route path="/p/confirm" element={<PageWrapper><ConfirmRide /></PageWrapper>} />
+        <Route path="/p/searching" element={<PageWrapper><SearchingDriver /></PageWrapper>} />
+        <Route path="/p/driver-found" element={<PageWrapper><DriverFound /></PageWrapper>} />
+        <Route path="/p/ride" element={<PageWrapper><RideInProgress /></PageWrapper>} />
+        <Route path="/p/complete" element={<PageWrapper><RideComplete /></PageWrapper>} />
+        <Route path="/p/history" element={<PageWrapper><RideHistory /></PageWrapper>} />
+        <Route path="/p/history/:id" element={<PageWrapper><RideDetail /></PageWrapper>} />
+        <Route path="/p/profile" element={<PageWrapper><Profile /></PageWrapper>} />
+        <Route path="/p/payments" element={<PageWrapper><Payments /></PageWrapper>} />
+        <Route path="/p/payments/add" element={<PageWrapper><AddCard /></PageWrapper>} />
+        <Route path="/p/settings" element={<PageWrapper><Settings /></PageWrapper>} />
+        <Route path="/p/support" element={<PageWrapper><SupportChat /></PageWrapper>} />
+
+        {/* Driver */}
+        <Route path="/d" element={<PageWrapper><DriverSplash /></PageWrapper>} />
+        <Route path="/d/auth" element={<PageWrapper><DriverAuth /></PageWrapper>} />
+        <Route path="/d/docs" element={<PageWrapper><DriverDocs /></PageWrapper>} />
+        <Route path="/d/pending" element={<PageWrapper><DriverPending /></PageWrapper>} />
+        <Route path="/d/home" element={<PageWrapper><DriverHome /></PageWrapper>} />
+        <Route path="/d/request" element={<PageWrapper><NewRideRequest /></PageWrapper>} />
+        <Route path="/d/pickup" element={<PageWrapper><DriverToPickup /></PageWrapper>} />
+        <Route path="/d/revenues" element={<PageWrapper><DriverRevenues /></PageWrapper>} />
+
+        {/* Admin */}
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/drivers" element={<DriverValidation />} />
+        <Route path="/admin/audit" element={<AuditLogs />} />
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AnimatePresence>
   );
 };
 
 function App() {
   return (
-    <div className="App">
+    <AppProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
+        <AppShell>
+          <AnimatedRoutes />
+        </AppShell>
       </BrowserRouter>
-    </div>
+    </AppProvider>
   );
 }
 
