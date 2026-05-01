@@ -20,13 +20,15 @@
 
 ### ✅ III — Besoins fonctionnels (8/8 implémentés)
 1. Identification (phone 20 pays / email / Gmail OAuth + OTP)
-2. Validation chauffeurs (5 docs + approve/reject)
+2. Validation chauffeurs (5 docs + approve/reject + détail modal)
 3. Géolocalisation temps réel (Leaflet + simulation + live map admin)
 4. Journalisation (audit logs + security logs + hash-chain SHA-256)
 5. Paiement électronique (Stripe UI + 3DS + fraud check)
 6. Facturation / reçus (**PDF jsPDF conforme TPS/TVQ**)
 7. Conservation données auditables (hash-chain + rétention par type)
 8. Sécurité (chiffrement AES-256 + SOS + MFA + logs)
+9. **Gestion utilisateurs** (suspendre/réactiver, profil, historique, stats, export CSV) — Itération 5
+10. **Gestion courses + annulation manuelle SAV** (motif obligatoire, remboursement partiel/total, push 2 parties, audit log) — Itération 5
 
 ### ✅ IV — Besoins non fonctionnels
 - **Performance** : latence < 200ms P95, 50k req/s, matching < 8s, offline, économiseur d'énergie
@@ -71,7 +73,7 @@
 - 1 landing desktop (premium, 4 sections, 12 villes)
 - 18 passenger mobile (iPhone 14 Pro frame, flow complet)
 - 8 driver mobile (flow complet incluant 5 docs upload)
-- 7 admin desktop (dashboard, map live, drivers, tickets, payments, security, audit)
+- **9 admin desktop** (dashboard avec alertes + map live + drivers + tickets + payments + security + audit + **users + rides**)
 
 **UX premium** :
 - Logo DRAVO vert avec icône éclair partout
