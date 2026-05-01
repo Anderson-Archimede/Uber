@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { LayoutDashboard, UserCheck, FileText, LogOut, Search, Map, Shield, CreditCard, MessageSquare, Bell, Zap, ChevronDown, Command, Moon, Sun, Languages } from 'lucide-react';
+import { LayoutDashboard, UserCheck, FileText, LogOut, Search, Map, Shield, CreditCard, MessageSquare, Bell, Zap, ChevronDown, Command, Moon, Sun, Languages, Users, Car } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export const AdminLayout = ({ children, title, subtitle, action }) => {
@@ -15,6 +15,8 @@ export const AdminLayout = ({ children, title, subtitle, action }) => {
       items: [
         { icon: LayoutDashboard, label: 'Tableau de bord', path: '/admin', testid: 'admin-nav-dashboard' },
         { icon: Map, label: 'Carte temps réel', path: '/admin/map', testid: 'admin-nav-map', badge: 'Live' },
+        { icon: Car, label: 'Gestion courses', path: '/admin/rides', testid: 'admin-nav-rides', badge: '4' },
+        { icon: Users, label: 'Gestion utilisateurs', path: '/admin/users', testid: 'admin-nav-users' },
         { icon: UserCheck, label: 'Validation chauffeurs', path: '/admin/drivers', testid: 'admin-nav-drivers', badge: '4' },
         { icon: MessageSquare, label: 'Tickets support', path: '/admin/tickets', testid: 'admin-nav-tickets', badge: '3' },
       ],

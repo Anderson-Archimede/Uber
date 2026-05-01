@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { AdminLayout } from '../../components/AdminLayout';
-import { TrendingUp, Users, DollarSign, Car, ArrowUpRight, ArrowDownRight, MapPin } from 'lucide-react';
+import { TrendingUp, Users, DollarSign, Car, ArrowUpRight, ArrowDownRight, MapPin, Star, AlertTriangle, XCircle, ArrowRight } from 'lucide-react';
 
 const chartData = [
   { d: 'L', v: 1200 }, { d: 'M', v: 1800 }, { d: 'M', v: 1500 }, { d: 'J', v: 2100 }, { d: 'V', v: 2800 }, { d: 'S', v: 3400 }, { d: 'D', v: 2200 },
@@ -15,13 +15,45 @@ export default function AdminDashboard() {
 
   const stats = [
     { icon: Car, label: 'Courses (24h)', value: '4,238', change: '+12.4%', up: true },
-    { icon: Users, label: 'Chauffeurs actifs', value: '1,847', change: '+3.1%', up: true },
     { icon: DollarSign, label: 'Revenus du jour', value: '$48,212', change: '+8.7%', up: true },
-    { icon: TrendingUp, label: 'Nouveaux utilisateurs', value: '624', change: '-2.1%', up: false },
+    { icon: XCircle, label: 'Taux annulation', value: '3.8%', change: '-0.4pt', up: true },
+    { icon: Star, label: 'Satisfaction', value: '4.87/5', change: '+0.02', up: true },
+  ];
+
+  const alerts = [
+    { id: 1, severity: 'critical', text: 'Course R-9819 bloquée depuis 18 min · Toronto', action: '/admin/rides' },
+    { id: 2, severity: 'warning', text: '3 plaintes en attente · priorité haute', action: '/admin/tickets' },
+    { id: 3, severity: 'info', text: '4 chauffeurs en attente de validation', action: '/admin/drivers' },
   ];
 
   return (
-    <AdminLayout title="Tableau de bord">
+    <AdminLayout title="Tableau de bord" subtitle="Vue d'ensemble en temps réel · DRAVO Mobility">
+      {/* Alerts banner */}
+      {alerts.length > 0 && (
+        <div className="mb-6 grid grid-cols-3 gap-3" data-testid="alerts-row">
+          {alerts.map(a => (
+            <button
+              key={a.id}
+              onClick={() => navigate(a.action)}
+              data-testid={`alert-${a.id}`}
+              className={`flex items-center gap-3 px-4 py-3 rounded-2xl border-2 text-left hover:translate-y-[-1px] transition group ${
+                a.severity === 'critical' ? 'border-destructive/40 bg-destructive/5' :
+                a.severity === 'warning' ? 'border-yellow-500/40 bg-yellow-500/5' :
+                'border-secondary/40 bg-secondary/5'
+              }`}
+            >
+              <AlertTriangle className={`w-4 h-4 shrink-0 ${
+                a.severity === 'critical' ? 'text-destructive animate-pulse' :
+                a.severity === 'warning' ? 'text-yellow-700 dark:text-yellow-400' :
+                'text-secondary'
+              }`} />
+              <span className="flex-1 text-sm font-semibold">{a.text}</span>
+              <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:translate-x-0.5 transition" />
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* KPIs */}
       <div className="grid grid-cols-4 gap-4">
         {stats.map((s, i) => (

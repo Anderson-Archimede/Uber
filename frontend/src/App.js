@@ -46,6 +46,8 @@ import RealTimeMap from './screens/admin/RealTimeMap';
 import SecurityLogs from './screens/admin/SecurityLogs';
 import PaymentAudit from './screens/admin/PaymentAudit';
 import SupportTickets from './screens/admin/SupportTickets';
+import UserManagement from './screens/admin/UserManagement';
+import RideManagement from './screens/admin/RideManagement';
 
 const PageWrapper = ({ children }) => (
   <motion.div
@@ -102,6 +104,8 @@ const AnimatedRoutes = () => {
         <Route path="/admin/drivers" element={<DriverValidation />} />
         <Route path="/admin/audit" element={<AuditLogs />} />
         <Route path="/admin/map" element={<RealTimeMap />} />
+        <Route path="/admin/users" element={<UserManagement />} />
+        <Route path="/admin/rides" element={<RideManagement />} />
         <Route path="/admin/security" element={<SecurityLogs />} />
         <Route path="/admin/payments" element={<PaymentAudit />} />
         <Route path="/admin/tickets" element={<SupportTickets />} />
