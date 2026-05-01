@@ -9,7 +9,7 @@ const CITIES = [
   { name: 'Vancouver', prov: 'B.-C.', img: 'https://images.unsplash.com/photo-1559511260-66a654ae982a?w=600&q=80', drivers: 1980, status: 'live' },
   { name: 'Québec', prov: 'Québec', img: 'https://images.unsplash.com/photo-1519832979-6fa011b87667?w=600&q=80', drivers: 740, status: 'live' },
   { name: 'Ottawa', prov: 'Ontario', img: 'https://images.unsplash.com/photo-1565876427310-71a4500ea814?w=600&q=80', drivers: 880, status: 'live' },
-  { name: 'Calgary', prov: 'Alberta', img: 'https://images.unsplash.com/photo-1504251591a?w=600&q=80', drivers: 1240, status: 'live' },
+  { name: 'Calgary', prov: 'Alberta', img: 'https://images.unsplash.com/photo-1558584673-c834fb1cc3ca?w=600&q=80', drivers: 1240, status: 'live' },
   { name: 'Edmonton', prov: 'Alberta', img: 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600&q=80', drivers: 920, status: 'live' },
   { name: 'Winnipeg', prov: 'Manitoba', img: 'https://images.unsplash.com/photo-1593691509543-c55fb32e3b1b?w=600&q=80', drivers: 540, status: 'live' },
   { name: 'Halifax', prov: 'N.-É.', img: 'https://images.unsplash.com/photo-1569696251872-5dcf39dcc60e?w=600&q=80', drivers: 410, status: 'live' },

@@ -9,20 +9,12 @@ export const AppShell = ({ children }) => {
   const { darkMode, toggleDark, language, toggleLanguage } = useApp();
   const isDesktop = location.pathname === '/' || location.pathname.startsWith('/admin');
   const isLanding = location.pathname === '/';
+  // Hide global toggles where they conflict with page-level controls
+  const hideGlobalToggles = isLanding || location.pathname.startsWith('/admin');
 
   if (isDesktop) {
     return (
       <div className="min-h-screen w-full bg-background text-foreground" data-testid="desktop-shell">
-        {!isLanding && (
-          <div className="fixed top-4 right-4 z-50 flex gap-2">
-            <button onClick={toggleLanguage} data-testid="lang-toggle" className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-card border border-border text-xs font-semibold uppercase tracking-wider hover:border-primary transition">
-              <Languages className="w-3.5 h-3.5" /> {language.toUpperCase()}
-            </button>
-            <button onClick={toggleDark} data-testid="dark-toggle" className="p-2 rounded-full bg-card border border-border hover:border-primary transition">
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-          </div>
-        )}
         {children}
       </div>
     );
@@ -43,15 +35,17 @@ export const AppShell = ({ children }) => {
         <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Mobility · Canada</div>
       </div>
 
-      {/* Theme + lang controls */}
-      <div className="absolute top-8 right-8 z-50 flex gap-2">
-        <button onClick={toggleLanguage} data-testid="lang-toggle" className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-card border border-border text-xs font-semibold uppercase tracking-wider hover:border-primary transition shadow-sm">
-          <Languages className="w-3.5 h-3.5" /> {language.toUpperCase()}
-        </button>
-        <button onClick={toggleDark} data-testid="dark-toggle" className="p-2 rounded-full bg-card border border-border hover:border-primary transition shadow-sm">
-          {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-        </button>
-      </div>
+      {/* Theme + lang controls (hidden on landing+admin since they have their own) */}
+      {!hideGlobalToggles && (
+        <div className="absolute top-8 right-8 z-50 flex gap-2">
+          <button onClick={toggleLanguage} data-testid="lang-toggle" className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-card border border-border text-xs font-semibold uppercase tracking-wider hover:border-primary transition shadow-sm">
+            <Languages className="w-3.5 h-3.5" /> {language.toUpperCase()}
+          </button>
+          <button onClick={toggleDark} data-testid="dark-toggle" className="p-2 rounded-full bg-card border border-border hover:border-primary transition shadow-sm">
+            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+        </div>
+      )}
 
       <PhoneFrame>{children}</PhoneFrame>
 
