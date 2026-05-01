@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Home } from 'lucide-react';
 
 const slides = [
   {
@@ -38,7 +38,14 @@ export default function Onboarding() {
   const slide = slides[idx];
 
   return (
-    <div className="w-full h-full flex flex-col bg-background" data-testid="onboarding-screen">
+    <div className="w-full h-full flex flex-col bg-background relative" data-testid="onboarding-screen">
+      <button
+        data-testid="onboard-home-btn"
+        onClick={() => navigate('/')}
+        className="absolute top-3 right-3 w-10 h-10 rounded-full bg-card/90 backdrop-blur border border-border shadow-md flex items-center justify-center z-30 active:scale-95"
+      >
+        <Home className="w-4 h-4" />
+      </button>
       <div className="relative flex-1 overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.img

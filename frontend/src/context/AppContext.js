@@ -53,6 +53,7 @@ export const AppProvider = ({ children }) => {
     { id: 1, type: 'visa', last4: '4242', name: 'Visa principale', isDefault: true },
     { id: 2, type: 'mastercard', last4: '8810', name: 'Mastercard', isDefault: false },
   ]);
+  const [otpCode, setOtpCode] = useState('');
   const [rideHistory, setRideHistory] = useState([
     { id: 'R-7821', date: '12 Jan 2026', from: 'Plateau-Mont-Royal', to: 'Aéroport YUL', price: 42.50, vehicle: 'Confort', status: 'completed', driver: 'Marc T.' },
     { id: 'R-7754', date: '08 Jan 2026', from: 'Vieux-Montréal', to: 'Mile End', price: 14.80, vehicle: 'Eco', status: 'completed', driver: 'Sophie L.' },
@@ -131,6 +132,7 @@ export const AppProvider = ({ children }) => {
       currentTab, setCurrentTab,
       notifications, setNotifications,
       paymentMethods, setPaymentMethods, addPaymentMethod,
+      otpCode, setOtpCode,
       rideHistory, setRideHistory,
       auditLogs,
       pendingDrivers, approveDriver, rejectDriver,

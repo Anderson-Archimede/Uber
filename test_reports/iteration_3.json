@@ -1,0 +1,36 @@
+{
+  "summary": "Frontend-only Playwright testing of iteration 3 UX changes (modernized navbars + Cities + intl phone + email tab + visible demo OTP + admin sidebar + global home buttons). 60/61 checks PASS. Single issue: AppShell's globally-fixed FR/dark toggle pill (top-right z-50) overlaps and intercepts pointer events on AdminLayout's admin-profile-btn and notif-bell in /admin pages.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AdminLayout vs AppShell", "issue": "AppShell renders a fixed `top-4 right-4 z-50` button group (data-testid='lang-toggle' + 'dark-toggle') on every screen. On /admin/* pages this overlay sits on top of the AdminLayout header right-side controls (admin-profile-btn, notif-bell), intercepting pointer events. admin-profile-btn click is blocked, so the profile-dropdown cannot be opened by a real user.", "selector": "[data-testid='admin-profile-btn']", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/admin (all admin pages)", "issues": ["Two FR/dark toggle controls visible at the same time (AppShell global pill at fixed top-right + nothing equivalent in AdminLayout itself), creating visual duplication and click-overlay with the admin profile pill."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "HIGH: In AppShell, hide the fixed top-right lang-toggle/dark-toggle when the route starts with /admin (or move them inside AdminLayout's header). Currently they overlap admin-profile-btn and notif-bell, making them unclickable.",
+    "Optional: when on /auth/*, also hide the AppShell global toggles to avoid covering the auth-home-btn area on small viewports."
+  ],
+  "critical_code_review_comments": [
+    "Landing.jsx Cities image URL on line 12 ('photo-1504251591a?w=600') is malformed (truncated Unsplash id) and will 404. The onError fallback hides this in UI, but every Calgary card silently falls back to the default image. Replace with a valid Unsplash photo id for Calgary.",
+    "AuthPhone.jsx: `import { COUNTRIES } from '../../utils/countries'` is imported but unused (only findCountry is used). Minor cleanup.",
+    "AuthPhone.jsx: phone validation rule `phoneDigits.length < Math.max(7, country.maxLen - 2)` allows 8 of 10 digits for Canada/US — consider tightening to require full national length for production.",
+    "AuthOTP.jsx: auto-navigate triggers when every box is non-empty regardless of whether digits match `demoCode`. Acceptable for a demo, but in production the entered code must be validated against the generated otpCode before navigating to /auth/profile.",
+    "AdminLayout.jsx: search input has no onKeyDown handler for the ⌘K shortcut shown in kbd hint — visual only, no behavior.",
+    "CountrySelector.jsx: `import { X }` is unused; minor cleanup.",
+    "Landing.jsx: nav-cities is the only nav link with a data-testid; for parity / future testing add testids to Fonctionnalités / Chauffeurs / Sécurité links too.",
+    "Landing.jsx: city slug derivation `name.toLowerCase().replace(/[^a-z]/g, '')` strips accents AND hyphens, producing 'troisrivires' / 'qubec' / 'montral'. Works but is non-obvious; consider using a slugify util that preserves readability (e.g., remove diacritics first then keep hyphens)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (no backend)", "frontend": "98% (60/61 checks pass)"},
+  "test_credentials": "None required (frontend-only prototype, mocked data, OTP generated client-side).",
+  "seed_data_creation": "None.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Verified PASS: Landing modern navbar (logo-btn, nav-cities, nav-lang FR↔EN, nav-dark, nav-login-btn, nav-download-btn, mobile-menu-btn) all present and functional; nav-cities scrolls to #cities; 12 city cards present with slugged testids (city-montral, city-toronto, city-vancouver, city-qubec, city-ottawa, city-calgary, city-edmonton, city-winnipeg, city-halifax, city-gatineau, city-sherbrooke, city-troisrivires); city-toronto click navigates to /splash; city-waitlist-btn present; dark-mode html.class toggles (dark<->light); language toggles. AuthPhone: tab-phone, tab-email, country-selector opens country-dropdown with country-FR present; selecting France updates dial to +33; phone-continue-btn correctly disabled when empty/short, enabled with 9 valid digits; email tab shows email-input-auth + oauth-gmail + oauth-outlook + oauth-apple buttons; valid email enables continue and navigates to /auth/otp; auth-home-btn + auth-home-bottom both present. AuthOTP: demo-otp-banner shows the 6-digit code (e.g. '368286'); otp-copy + otp-autofill + otp-home + otp-change-method present; otp-autofill fills all 6 inputs and after 500ms auto-navigates to /auth/profile; otp-home returns to '/'. Admin: admin-logo-btn navigates to '/'; sidebar has admin-nav-dashboard/map/drivers/tickets/payments/security/audit (all 7 testids present); admin-search + ⌘K kbd visible; notif-bell + admin-profile-btn + admin-logout present. Global home buttons confirmed: settings-home, payments-home, support-home, detail-home, addcard-home, onboard-home-btn, profile-create-home, otp-home all rendered on their respective screens. ONLY ISSUE: clicking admin-profile-btn is intercepted by AppShell's fixed top-right lang-toggle overlay (z-50). Hide AppShell global toggles on /admin/* (and ideally /auth/*).",
+  "rca of the issue": "AppShell.jsx renders a `<div className='fixed top-4 right-4 z-50 flex gap-2'>` containing data-testid='lang-toggle' and data-testid='dark-toggle' on every route. AdminLayout's header places admin-profile-btn / notif-bell at the top-right of its content area. Because the AppShell wrapper is fixed-position with z-50, it sits above AdminLayout's normal-flow header. Playwright reports 'lang-toggle subtree intercepts pointer events'. Fix: in AppShell, conditionally render the global toggles only when location.pathname does NOT start with '/admin' (or '/auth' for auth screens which already have their own home buttons), OR move the toggles to inside AdminLayout/Landing headers (Landing already has nav-lang/nav-dark, so on Landing the AppShell duplicates them too — same conditional applies)."
+}

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
-import { ChevronLeft, Camera } from 'lucide-react';
+import { ChevronLeft, Camera, Home } from 'lucide-react';
 
 export default function ProfileCreation() {
   const navigate = useNavigate();
@@ -18,13 +18,17 @@ export default function ProfileCreation() {
 
   return (
     <div className="w-full h-full flex flex-col bg-background" data-testid="profile-creation-screen">
-      <div className="px-5 pt-2 pb-4 flex items-center">
+      <div className="px-5 pt-2 pb-4 flex items-center justify-between">
         <button onClick={() => navigate(-1)} data-testid="profile-back" className="w-10 h-10 rounded-full bg-muted flex items-center justify-center active:scale-95">
           <ChevronLeft className="w-5 h-5" />
         </button>
+        <button data-testid="profile-create-home" onClick={() => navigate('/')} className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-muted text-xs font-semibold active:scale-95 transition">
+          <Home className="w-3.5 h-3.5" /> Accueil
+        </button>
       </div>
 
-      <div className="flex-1 px-7 pt-4 overflow-y-auto no-scrollbar">
+      <div className="flex-1 px-7 pt-2 overflow-y-auto no-scrollbar">
+        <div className="text-2xl font-display font-bold tracking-tighter text-primary mb-3">DRAVO</div>
         <h1 className="font-display font-bold text-3xl leading-tight">{t('profile_create_title')}</h1>
         <p className="text-muted-foreground text-[15px] mt-2">{t('profile_create_desc')}</p>
 

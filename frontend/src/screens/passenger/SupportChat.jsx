@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
-import { ChevronLeft, Send, Headphones } from 'lucide-react';
+import { ChevronLeft, Send, Headphones, Home as HomeIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const initialMsgs = [
@@ -41,19 +41,22 @@ export default function SupportChat() {
 
   return (
     <div className="w-full h-full bg-background flex flex-col" data-testid="support-screen">
-      <div className="px-4 pt-3 pb-3 flex items-center gap-3 border-b border-border">
+      <div className="px-5 pt-3 pb-2 flex items-center gap-3">
         <button data-testid="support-back" onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
           <ChevronLeft className="w-5 h-5" />
         </button>
         <div className="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center">
           <Headphones className="w-5 h-5 text-primary" />
         </div>
-        <div>
+        <div className="flex-1">
           <div className="font-display font-bold text-base">Support DRAVO</div>
           <div className="text-xs text-primary flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" /> En ligne
           </div>
         </div>
+        <button data-testid="support-home" onClick={() => navigate('/p/home')} className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
+          <HomeIcon className="w-4 h-4" />
+        </button>
       </div>
 
       <div className="flex-1 overflow-y-auto no-scrollbar px-4 py-4 space-y-3">

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
-import { ChevronLeft, CreditCard } from 'lucide-react';
+import { ChevronLeft, CreditCard, Home } from 'lucide-react';
 
 export default function AddCard() {
   const navigate = useNavigate();
@@ -28,7 +28,10 @@ export default function AddCard() {
         <button data-testid="addcard-back" onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <h2 className="font-display font-bold text-xl">{t('add_card')}</h2>
+        <h2 className="font-display font-bold text-xl flex-1">{t('add_card')}</h2>
+        <button data-testid="addcard-home" onClick={() => navigate('/p/home')} className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
+          <Home className="w-4 h-4" />
+        </button>
       </div>
 
       <div className="flex-1 overflow-y-auto no-scrollbar px-5 py-3">

@@ -39,7 +39,7 @@ export const AppShell = ({ children }) => {
 
       {/* Brand corner */}
       <div className="hidden md:flex absolute top-8 left-8 flex-col gap-1 z-10">
-        <div className="text-3xl font-display font-bold tracking-tight text-foreground">DRAVO</div>
+        <div className="text-3xl font-display font-bold tracking-tight text-primary">DRAVO</div>
         <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Mobility · Canada</div>
       </div>
 

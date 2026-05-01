@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
-import { ChevronLeft, Moon, Bell, Languages, Lock, Shield, ChevronRight } from 'lucide-react';
+import { ChevronLeft, Moon, Bell, Languages, Lock, Shield, ChevronRight, Home as HomeIcon } from 'lucide-react';
 
 const Switch = ({ on, onChange, testid }) => (
   <button
@@ -23,7 +23,10 @@ export default function Settings() {
         <button data-testid="settings-back" onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <h2 className="font-display font-bold text-xl">{t('settings')}</h2>
+        <h2 className="font-display font-bold text-xl flex-1">{t('settings')}</h2>
+        <button data-testid="settings-home" onClick={() => navigate('/p/home')} className="w-10 h-10 rounded-full bg-muted flex items-center justify-center" title="Accueil">
+          <HomeIcon className="w-4 h-4" />
+        </button>
       </div>
 
       <div className="flex-1 overflow-y-auto no-scrollbar px-5 py-3 space-y-5">
